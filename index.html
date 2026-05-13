@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Soluciones RM - Educación en electrónica y emprendimiento. De emprendedores, para mentes brillantes de todo el mundo.">
+    <meta name="keywords" content="educación, electrónica, emprendimiento, circuitos, microcontroladores, Manta, Ecuador">
+    <meta name="author" content="Soluciones RM">
+    <meta property="og:title" content="Soluciones RM | Educación en Electrónica y Emprendimiento">
+    <meta property="og:description" content="De emprendedores, para mentes brillantes de todo el mundo">
+    <meta property="og:type" content="website">
+
+    <title>Soluciones RM | Educación en Electrónica y Emprendimiento</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rm-bg: #050a18;
+            --rm-bg-2: #0a1530;
+            --rm-bg-3: #101a30;
+            --rm-primary: #00BFFF;
+            --rm-secondary: #0055FF;
+            --rm-tertiary: #00FF88;
+            --rm-silver: #C8D8E8;
+            --rm-text: #E8F0FF;
+            --rm-muted: #8899BB;
+            --rm-glow: rgba(0, 191, 255, 0.3);
+            --rm-circuit: rgba(0, 191, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--rm-bg);
+            color: var(--rm-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(5, 10, 24, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--rm-circuit);
+            padding: 1rem 2rem;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--rm-text);
+        }
+
+        .logo-svg {
+            width: 40px;
+            height: 40px;
+            filter: drop-shadow(0 0 8px var(--rm-primary));
+        }
+
+        .brand-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--rm-primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--rm-silver);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--rm-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--rm-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .cta-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        /* Hero Section */
+        #hero {
+            margin-top: 60px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--rm-bg) 0%, var(--rm-bg-2) 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 50%, var(--rm-glow) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 85, 255, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            filter: drop-shadow(0 0 30px var(--rm-primary));
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--rm-primary), var(--rm-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px var(--rm-glow);
+            letter-spacing: 1px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--rm-silver);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: 2px solid;
+            cursor: pointer;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--rm-primary), var(--rm-secondary));
+            color: var(--rm-bg);
+            border-color: var(--rm-primary);
+            box-shadow: 0 4px 20px var(--rm-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px var(--rm-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--rm-primary);
+            border-color: var(--rm-primary);
+            box-shadow: 0 0 20px var(--rm-circuit);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 191, 255, 0.1);
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px var(--rm-glow);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        section:nth-child(even) {
+            background: linear-gradient(135deg, var(--rm-bg-2) 0%, var(--rm-bg-3) 100%);
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--rm-primary), var(--rm-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--rm-muted);
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        /* About Section */
+        #sobre-nosotros {
+            background: var(--rm-bg);
+            border-top: 1px solid var(--rm-circuit);
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--rm-silver);
+            margin-bottom: 3rem;
+            max-width: 700px;
+        }
+
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pillar-card {
+            background: rgba(10, 21, 48, 0.5);
+            border: 1px solid var(--rm-circuit);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .pillar-card:hover {
+            background: rgba(10, 21, 48, 0.8);
+            border-color: var(--rm-primary);
+            box-shadow: 0 0 20px var(--rm-glow);
+            transform: translateY(-8px);
+        }
+
+        .pillar-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--rm-primary), var(--rm-secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 0 15px var(--rm-glow);
+        }
+
+        .pillar-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--rm-primary);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pillar-card p {
+            color: var(--rm-silver);
+            line-height: 1.6;
+        }
+
+        /* Courses Section */
+        #cursos {
+            background: var(--rm-bg-2);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .course-card {
+            background: linear-gradient(135deg, rgba(0, 191, 255, 0.05), rgba(0, 85, 255, 0.05));
+            border: 1px solid var(--rm-circuit);
+            border-radius: 12px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--rm-primary), var(--rm-secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            transform-origin: left;
+        }
+
+        .course-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .course-card:hover {
+            background: linear-gradient(135deg, rgba(0, 191, 255, 0.1), rgba(0, 85, 255, 0.1));
+            border-color: var(--rm-primary);
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px var(--rm-glow);
+        }
+
+        .course-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--rm-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 0 15px var(--rm-glow);
+        }
+
+        .course-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            color: var(--rm-primary);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .course-description {
+            color: var(--rm-silver);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .course-level {
+            display: inline-block;
+            background: rgba(0, 191, 255, 0.2);
+            color: var(--rm-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--rm-primary);
+        }
+
+        .course-card .btn {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* Diferenciadores */
+        #diferenciadores {
+            background: var(--rm-bg);
+        }
+
+        .diferenciadores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .diferenciador-item {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 12px;
+            background: rgba(10, 21, 48, 0.6);
+            border: 1px solid var(--rm-circuit);
+            transition: all 0.3s ease;
+        }
+
+        .diferenciador-item:hover {
+            background: rgba(10, 21, 48, 0.9);
+            border-color: var(--rm-primary);
+            transform: translateY(-8px);
+            box-shadow: 0 0 25px var(--rm-glow);
+        }
+
+        .diferenciador-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            background: linear-gradient(135deg, var(--rm-primary), var(--rm-secondary));
+            border-radius: 50%;
+            color: var(--rm-bg);
+            font-weight: bold;
+        }
+
+        .diferenciador-item h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--rm-primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .diferenciador-item p {
+            color: var(--rm-silver);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Community Section */
+        #comunidad {
+            background: var(--rm-bg-2);
+            text-align: center;
+        }
+
+        .community-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat {
+            background: rgba(10, 21, 48, 0.5);
+            border: 1px solid var(--rm-circuit);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .stat:hover {
+            background: rgba(10, 21, 48, 0.8);
+            border-color: var(--rm-primary);
+            box-shadow: 0 0 20px var(--rm-glow);
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--rm-primary), var(--rm-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--rm-silver);
+            font-size: 0.95rem;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial {
+            background: rgba(0, 191, 255, 0.05);
+            border-left: 4px solid var(--rm-primary);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: left;
+        }
+
+        .testimonial-text {
+            color: var(--rm-silver);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            color: var(--rm-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        #contacto {
+            background: linear-gradient(135deg, var(--rm-bg-2) 0%, var(--rm-bg-3) 100%);
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-content p {
+            font-size: 1.1rem;
+            color: var(--rm-silver);
+            margin: 1.5rem 0;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .contact-method {
+            background: rgba(10, 21, 48, 0.6);
+            border: 1px solid var(--rm-circuit);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-method:hover {
+            background: rgba(10, 21, 48, 0.9);
+            border-color: var(--rm-primary);
+            transform: translateY(-8px);
+            box-shadow: 0 0 20px var(--rm-glow);
+        }
+
+        .contact-method-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-method h4 {
+            color: var(--rm-primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-method a {
+            color: var(--rm-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact-method a:hover {
+            color: var(--rm-primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--rm-bg);
+            border-top: 1px solid var(--rm-circuit);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--rm-muted);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--rm-primary);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-section a {
+            display: block;
+            color: var(--rm-silver);
+            text-decoration: none;
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--rm-primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--rm-circuit);
+            padding-top: 2rem;
+            color: var(--rm-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(5, 10, 24, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--rm-bg-2), var(--rm-bg-3));
+            border: 1px solid var(--rm-circuit);
+            border-radius: 12px;
+            padding: 3rem;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 0 40px var(--rm-glow);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--rm-primary);
+            border: none;
+            background: none;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+            color: var(--rm-secondary);
+        }
+
+        .modal h2 {
+            color: var(--rm-primary);
+            margin-bottom: 1.5rem;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal p {
+            color: var(--rm-silver);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .modal h3 {
+            color: var(--rm-secondary);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .modal ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal li {
+            color: var(--rm-silver);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 0.8rem 1.5rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .modal-content {
+                margin: 1rem;
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <a href="#hero" class="logo-container">
+                <svg class="logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="glowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00FFFF;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#0099FF;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#0055FF;stop-opacity:1" />
+                        </linearGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <g id="R" filter="url(#glow)">
+                        <circle cx="35" cy="35" r="3" fill="url(#glowGradient)" opacity="0.8"/>
+                        <circle cx="55" cy="25" r="2.5" fill="url(#glowGradient)" opacity="0.8"/>
+                        <circle cx="65" cy="45" r="2.5" fill="url(#glowGradient)" opacity="0.8"/>
+                        <line x1="35" y1="35" x2="55" y2="25" stroke="url(#glowGradient)" stroke-width="1.5" opacity="0.6"/>
+                        <line x1="55" y1="25" x2="65" y2="45" stroke="url(#glowGradient)" stroke-width="1.5" opacity="0.6"/>
+                        <line x1="65" y1="45" x2="50" y2="60" stroke="url(#glowGradient)" stroke-width="1.5" opacity="0.6"/>
+                        <path d="M 30 100 L 30 30 L 50 30 Q 65 30 65 45 Q 65 55 55 60 L 30 100 M 55 60 L 70 100"
+                              stroke="url(#glowGradient)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <g id="M" filter="url(#glow)">
+                        <path d="M 90 100 L 90 30 L 105 55 L 120 30 L 120 100"
+                              stroke="url(#glowGradient)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M 130 85 L 155 60 M 155 60 L 150 75 M 155 60 L 140 65"
+                              stroke="url(#glowGradient)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="155" cy="60" r="8" fill="none" stroke="url(#glowGradient)" stroke-width="1.5" opacity="0.5"/>
+                    </g>
+                </svg>
+                <span class="brand-name">Soluciones RM</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#sobre-nosotros">Sobre Nosotros</a>
+                <a href="#cursos">Cursos</a>
+                <a href="#diferenciadores">¿Por Qué?</a>
+                <a href="#comunidad">Comunidad</a>
+                <a href="#contacto">Contacto</a>
+                <a href="#privacidad" class="btn-policy-trigger" style="font-size: 0.85rem;">Política</a>
+                <a href="https://wa.me/593979123456" target="_blank" class="cta-whatsapp">WhatsApp</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <svg class="hero-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="glowGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#00FFFF;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#0099FF;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#0055FF;stop-opacity:1" />
+                    </linearGradient>
+                    <filter id="glow2">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                        <feMerge>
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                <g id="R2" filter="url(#glow2)">
+                    <circle cx="35" cy="35" r="3" fill="url(#glowGradient2)" opacity="0.8"/>
+                    <circle cx="55" cy="25" r="2.5" fill="url(#glowGradient2)" opacity="0.8"/>
+                    <circle cx="65" cy="45" r="2.5" fill="url(#glowGradient2)" opacity="0.8"/>
+                    <line x1="35" y1="35" x2="55" y2="25" stroke="url(#glowGradient2)" stroke-width="1.5" opacity="0.6"/>
+                    <line x1="55" y1="25" x2="65" y2="45" stroke="url(#glowGradient2)" stroke-width="1.5" opacity="0.6"/>
+                    <line x1="65" y1="45" x2="50" y2="60" stroke="url(#glowGradient2)" stroke-width="1.5" opacity="0.6"/>
+                    <path d="M 30 100 L 30 30 L 50 30 Q 65 30 65 45 Q 65 55 55 60 L 30 100 M 55 60 L 70 100"
+                          stroke="url(#glowGradient2)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <g id="M2" filter="url(#glow2)">
+                    <path d="M 90 100 L 90 30 L 105 55 L 120 30 L 120 100"
+                          stroke="url(#glowGradient2)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M 130 85 L 155 60 M 155 60 L 150 75 M 155 60 L 140 65"
+                          stroke="url(#glowGradient2)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="155" cy="60" r="8" fill="none" stroke="url(#glowGradient2)" stroke-width="1.5" opacity="0.5"/>
+                </g>
+            </svg>
+
+            <h1>De emprendedores, para mentes brillantes de todo el mundo</h1>
+            <p>Aprende electrónica aplicada, emprende con tecnología y transforma tu futuro. Desde Manta, Ecuador, llevamos educación de excelencia al mundo.</p>
+
+            <div class="cta-buttons">
+                <a href="#cursos" class="btn btn-primary">Ver Nuestros Cursos</a>
+                <a href="https://wa.me/593979123456" target="_blank" class="btn btn-secondary">Contactar en WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre-nosotros">
+        <h2 class="section-title">¿Quiénes Somos?</h2>
+        <p class="section-subtitle">Somos una plataforma educativa dedicada a formar emprendedores y profesionales en el área de electrónica y tecnología.</p>
+
+        <div class="about-text">
+            <p>
+                Soluciones RM nace de la visión de crear un espacio de aprendizaje accesible, práctico e inspirador para personas de todas partes del mundo que deseen dominar la electrónica, entender los circuitos, y emprender proyectos tecnológicos transformadores.
+            </p>
+            <p>
+                Con un enfoque en el aprendizaje haciendo (learning by doing), nuestros instructores combinan teoría sólida con proyectos prácticos reales. Cada estudiante no solo aprende conceptos, sino que construye soluciones funcionales desde el primer día.
+            </p>
+        </div>
+
+        <div class="pillars">
+            <div class="pillar-card">
+                <div class="pillar-icon">🎓</div>
+                <h3>Educación de Calidad</h3>
+                <p>Contenido actualizado, instructores con experiencia real, y metodologías probadas en cientos de estudiantes.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon">👥</div>
+                <h3>Comunidad Activa</h3>
+                <p>Conéctate con otros aprendices, comparte proyectos, colabora y crece junto a una comunidad global de innovadores.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon">🚀</div>
+                <h3>Innovación Constante</h3>
+                <p>Actualizamos cursos regularmente con las últimas tendencias en electrónica, IoT, y automatización.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="cursos">
+        <h2 class="section-title">Nuestros Cursos</h2>
+        <p class="section-subtitle">Aprende a tu ritmo con contenido estructurado para todos los niveles</p>
+
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-icon">⚡</div>
+                <h3>Electrónica Práctica</h3>
+                <span class="course-level">Principiante • Intermedio</span>
+                <p class="course-description">
+                    Domina los fundamentos de la electrónica: resistencias, capacitores, transistores, circuitos básicos. Aprende a leer esquemáticos, armar prototipos y entender el flujo de corriente. Incluye proyectos reales con Arduino y microcontroladores.
+                </p>
+                <a href="https://wa.me/593979123456" target="_blank" class="btn btn-primary">Inscribirse</a>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">💡</div>
+                <h3>Emprendimiento Digital</h3>
+                <span class="course-level">Todos los niveles</span>
+                <p class="course-description">
+                    Aprende a transformar ideas en negocios rentables. Desde validar una idea hasta escalar tu startup, cubrimos estrategia, financiamiento, marketing digital y cómo usar la tecnología para crecer exponencialmente.
+                </p>
+                <a href="https://wa.me/593979123456" target="_blank" class="btn btn-primary">Inscribirse</a>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🔧</div>
+                <h3>ELECTROFAC Community</h3>
+                <span class="course-level">Todos los niveles</span>
+                <p class="course-description">
+                    Únete a nuestros talleres semanales en vivo, sesiones de preguntas con expertos, y proyectos colaborativos. Acceso a comunidad privada en Facebook con recursos, manuales, y soporte directo del equipo.
+                </p>
+                <a href="https://wa.me/593979123456" target="_blank" class="btn btn-primary">Unirme</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciadores -->
+    <section id="diferenciadores">
+        <h2 class="section-title">¿Por Qué Elegir Soluciones RM?</h2>
+        <p class="section-subtitle">Diferencias que nos hacen únicos en la educación tecnológica</p>
+
+        <div class="diferenciadores-grid">
+            <div class="diferenciador-item">
+                <div class="diferenciador-icon">✋</div>
+                <h4>Aprende Haciendo</h4>
+                <p>No hay pasividad. Cada lección incluye un proyecto funcional que construyes con tus manos.</p>
+            </div>
+            <div class="diferenciador-item">
+                <div class="diferenciador-icon">🌍</div>
+                <h4>Acceso Global</h4>
+                <p>Estudia desde cualquier parte del mundo. Clases en vivo, talleres grabados y comunidad 24/7.</p>
+            </div>
+            <div class="diferenciador-item">
+                <div class="diferenciador-icon">👨‍🏫</div>
+                <h4>Mentores Reales</h4>
+                <p>Aprende de ingenieros y emprendedores que han construido empresas y resuelto problemas reales.</p>
+            </div>
+            <div class="diferenciador-item">
+                <div class="diferenciador-icon">💰</div>
+                <h4>Precios Accesibles</h4>
+                <p>Educación de calidad sin quebrantos. Planes flexibles para estudiantes en cualquier situación.</p>
+            </div>
+            <div class="diferenciador-item">
+                <div class="diferenciador-icon">🎖️</div>
+                <h4>Certificados Válidos</h4>
+                <p>Obtén certificados reconocidos que validan tus habilidades ante empleadores y clientes.</p>
+            </div>
+            <div class="diferenciador-item">
+                <div class="diferenciador-icon">🤝</div>
+                <h4>Comunidad Solidaria</h4>
+                <p>No estás solo. Nuestros estudiantes se ayudan mutuamente, colaboran y crean proyectos juntos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="comunidad">
+        <h2 class="section-title">Únete a la Comunidad</h2>
+        <p class="section-subtitle">Miles de emprendedores y estudiantes ya están aprendiendo con nosotros</p>
+
+        <div class="community-stats">
+            <div class="stat">
+                <div class="stat-number">2,847</div>
+                <div class="stat-label">Estudiantes Activos</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">156</div>
+                <div class="stat-label">Proyectos Completados</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">92%</div>
+                <div class="stat-label">Satisfacción</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">47</div>
+                <div class="stat-label">Startups Lanzadas</div>
+            </div>
+        </div>
+
+        <h3 style="color: var(--rm-primary); margin: 3rem 0 1rem 0; font-family: 'Orbitron', sans-serif; text-transform: uppercase;">Lo Que Dicen Nuestros Estudiantes</h3>
+
+        <div class="testimonials">
+            <div class="testimonial">
+                <p class="testimonial-text">"Los cursos de Soluciones RM me cambiaron la perspectiva. De cero en electrónica a estar armando robots en 3 meses. El apoyo de la comunidad es invaluable."</p>
+                <p class="testimonial-author">— Juan M., Colombia</p>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">"Finalmente encontré un lugar donde la teoría y la práctica van de la mano. Los instructores saben de qué hablan y responden cada pregunta con detalle."</p>
+                <p class="testimonial-author">— María R., México</p>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">"Lancé mi startup de IoT gracias a lo que aprendí aquí. No solo enseñan electrónica, enseñan a pensar como emprendedor. Recomendado 100%."</p>
+                <p class="testimonial-author">— Carlos P., Perú</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto">
+        <h2 class="section-title">Contacto</h2>
+        <div class="contact-content">
+            <p>¿Tienes preguntas? ¿Quieres saber más sobre nuestros cursos? Estamos aquí para ayudarte.</p>
+            <p style="font-size: 1rem; color: var(--rm-muted);">Ubicados en Manta, Ecuador • Operando globalmente</p>
+
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <div class="contact-method-icon">💬</div>
+                    <h4>WhatsApp</h4>
+                    <a href="https://wa.me/593979123456" target="_blank">+593 979 123456</a>
+                    <p style="font-size: 0.85rem; color: var(--rm-muted); margin-top: 0.5rem;">Respuesta rápida</p>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-method-icon">👥</div>
+                    <h4>Facebook</h4>
+                    <a href="https://facebook.com/people/Soluciones-RM/100063651484229/" target="_blank">Soluciones RM</a>
+                    <p style="font-size: 0.85rem; color: var(--rm-muted); margin-top: 0.5rem;">Comunidad activa</p>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-method-icon">📍</div>
+                    <h4>Ubicación</h4>
+                    <p>Manta, Ecuador</p>
+                    <p style="font-size: 0.85rem; color: var(--rm-muted); margin-top: 0.5rem;">Operamos en línea</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Plataforma</h4>
+                <a href="#sobre-nosotros">Sobre Nosotros</a>
+                <a href="#cursos">Cursos</a>
+                <a href="#comunidad">Comunidad</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="#privacidad" class="btn-policy-trigger">Política de Privacidad</a>
+                <a href="#terminos" class="btn-terms-trigger">Términos y Condiciones</a>
+                <a href="#">Aviso Legal</a>
+            </div>
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <a href="https://facebook.com/people/Soluciones-RM/100063651484229/" target="_blank">Facebook</a>
+                <a href="https://wa.me/593979123456" target="_blank">WhatsApp</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Soluciones RM. Todos los derechos reservados. | Manta, Ecuador</p>
+        </div>
+    </footer>
+
+    <!-- Privacy Modal -->
+    <div id="privacidad" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('privacidad')">&times;</button>
+            <h2>Política de Privacidad</h2>
+
+            <h3>1. Introducción</h3>
+            <p>
+                Soluciones RM respeta tu privacidad. Esta Política de Privacidad explica cómo recopilamos, usamos, y protegemos tus datos personales cuando interactúas con nuestros servicios.
+            </p>
+
+            <h3>2. Datos que Recopilamos</h3>
+            <p>Recopilamos datos limitados a través de:</p>
+            <ul>
+                <li><strong>WhatsApp:</strong> Tu nombre, número de teléfono, y conversaciones (solo si nos contactas directamente)</li>
+                <li><strong>Facebook:</strong> Tu perfil público si interactúas con nuestra página</li>
+                <li><strong>Formularios:</strong> Información que voluntariamente proporcionas en formularios de inscripción</li>
+            </ul>
+
+            <h3>3. Uso de Datos</h3>
+            <p>Usamos tus datos únicamente para:</p>
+            <ul>
+                <li>Responder a tus consultas y preguntas</li>
+                <li>Enviarte información sobre cursos y actualizaciones</li>
+                <li>Mejorar nuestros servicios educativos</li>
+                <li>Cumplir con obligaciones legales</li>
+            </ul>
+
+            <h3>4. Protección de Datos</h3>
+            <p>
+                Implementamos medidas de seguridad razonables para proteger tus datos personales contra acceso no autorizado, alteración o destrucción. Sin embargo, no podemos garantizar seguridad absoluta.
+            </p>
+
+            <h3>5. No Vendemos Datos</h3>
+            <p>
+                Nunca vendemos, intercambiamos o alquilamos tus datos personales a terceros. Los datos se usan exclusivamente para propósitos educativos.
+            </p>
+
+            <h3>6. Cookies y Rastreo</h3>
+            <p>
+                Nuestro sitio web puede usar cookies básicas para mejorar tu experiencia de usuario. Puedes desactivar cookies en tu navegador si lo deseas.
+            </p>
+
+            <h3>7. Retención de Datos</h3>
+            <p>
+                Retenemos tus datos personales mientras mantengas una relación con nosotros. Después de terminar nuestros servicios, eliminamos tus datos en un plazo razonable, a menos que la ley requiera lo contrario.
+            </p>
+
+            <h3>8. Tus Derechos</h3>
+            <p>Tienes derecho a:</p>
+            <ul>
+                <li>Acceder a tus datos personales</li>
+                <li>Solicitar la corrección de datos inexactos</li>
+                <li>Solicitar la eliminación de tus datos</li>
+                <li>Retirar tu consentimiento en cualquier momento</li>
+            </ul>
+
+            <h3>9. Cambios en Esta Política</h3>
+            <p>
+                Podemos actualizar esta Política de Privacidad ocasionalmente. Notificaremos cambios significativos a través de nuestros canales oficiales.
+            </p>
+
+            <h3>10. Contacto</h3>
+            <p>
+                Si tienes preguntas sobre esta Política de Privacidad, contáctanos:
+            </p>
+            <ul>
+                <li>WhatsApp: +593 979 123456</li>
+                <li>Facebook: facebook.com/people/Soluciones-RM</li>
+                <li>Ubicación: Manta, Ecuador</li>
+            </ul>
+
+            <p style="margin-top: 2rem; text-align: center; color: var(--rm-muted); font-size: 0.9rem;">
+                Última actualización: Enero 2025
+            </p>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div id="terminos" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('terminos')">&times;</button>
+            <h2>Términos y Condiciones</h2>
+
+            <h3>1. Aceptación de Términos</h3>
+            <p>
+                Al acceder y usar los servicios de Soluciones RM, aceptas estar vinculado por estos Términos y Condiciones. Si no estás de acuerdo, no uses nuestros servicios.
+            </p>
+
+            <h3>2. Uso Apropiado</h3>
+            <p>Al usar nuestros servicios, te comprometes a:</p>
+            <ul>
+                <li>No acosar, insultar o amenazar a otros usuarios o instructores</li>
+                <li>No compartir contenido ilegal, ofensivo o discriminatorio</li>
+                <li>No reproducir o distribuir contenido educativo sin permiso</li>
+                <li>Respetar la propiedad intelectual de Soluciones RM</li>
+            </ul>
+
+            <h3>3. Contenido Educativo</h3>
+            <p>
+                Todo el contenido educativo (videos, manuales, proyectos) es propiedad intelectual de Soluciones RM. Está permitido para uso personal y educativo. Está prohibida la reproducción, distribución o venta sin consentimiento escrito.
+            </p>
+
+            <h3>4. Limitación de Responsabilidad</h3>
+            <p>
+                Soluciones RM proporciona educación "tal como está". No garantizamos resultados específicos, empleabilidad, o éxito empresarial. Tu éxito depende de tu dedicación, esfuerzo y aplicación de lo aprendido.
+            </p>
+
+            <h3>5. Renuncia de Garantías</h3>
+            <p>
+                No garantizamos que nuestros servicios serán ininterrumpidos o libres de errores. Aunque nos esforzamos por mantener una plataforma confiable, no somos responsables por interrupciones, retrasos o pérdidas de acceso.
+            </p>
+
+            <h3>6. Conducta de Usuarios</h3>
+            <p>
+                Nos reservamos el derecho de suspender o terminar el acceso de usuarios que violen estos términos, acosen a otros, o se comporten de manera inapropiada. También podemos remover contenido violatorio sin previo aviso.
+            </p>
+
+            <h3>7. Cambios en Servicios</h3>
+            <p>
+                Podemos modificar, actualizar o discontinuar servicios en cualquier momento. Notificaremos cambios significativos a través de nuestros canales oficiales.
+            </p>
+
+            <h3>8. Pagos y Reembolsos</h3>
+            <p>
+                Los precios están sujetos a cambios. Si ofrecemos un período de prueba gratuito, podemos cobrar posteriormente a menos que canceles. Las políticas de reembolso se comunicarán claramente antes de la compra.
+            </p>
+
+            <h3>9. Limitación de Responsabilidad Financiera</h3>
+            <p>
+                En ningún caso Soluciones RM será responsable por daños indirectos, incidentales, especiales o consecuentes derivados del uso de nuestros servicios.
+            </p>
+
+            <h3>10. Ley Aplicable</h3>
+            <p>
+                Estos Términos y Condiciones se rigen por las leyes de Ecuador. Cualquier disputa se resolverá en los juzgados competentes de Manta, Ecuador.
+            </p>
+
+            <h3>11. Contacto para Disputas</h3>
+            <p>
+                Si tienes una disputa, primero intenta resolverla contactándonos:
+            </p>
+            <ul>
+                <li>WhatsApp: +593 979 123456</li>
+                <li>Facebook: facebook.com/people/Soluciones-RM</li>
+            </ul>
+
+            <h3>12. Cambios en Términos</h3>
+            <p>
+                Podemos actualizar estos términos ocasionalmente. Seguir usando nuestros servicios después de cambios implica aceptación de los nuevos términos.
+            </p>
+
+            <p style="margin-top: 2rem; text-align: center; color: var(--rm-muted); font-size: 0.9rem;">
+                Última actualización: Enero 2025
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Modal Functions
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Privacy trigger
+        document.querySelectorAll('.btn-policy-trigger').forEach(trigger => {
+            trigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal('privacidad');
+            });
+        });
+
+        // Terms trigger
+        document.querySelectorAll('.btn-terms-trigger').forEach(trigger => {
+            trigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal('terminos');
+            });
+        });
+
+        // Close modal on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal(modal.id);
+                }
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href !== '#' && !href.includes('wa.me')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        closeModal('privacidad');
+                        closeModal('terminos');
+                        setTimeout(() => {
+                            target.scrollIntoView({ behavior: 'smooth' });
+                        }, 300);
+                    }
+                }
+            });
+        });
+
+        // Scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.pillar-card, .course-card, .diferenciador-item, .testimonial, .contact-method').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
